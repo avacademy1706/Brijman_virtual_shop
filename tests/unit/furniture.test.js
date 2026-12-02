@@ -68,7 +68,7 @@ describe('furniture catalogue', () => {
           hi = [-Infinity, -Infinity, -Infinity];
         for (const part of p.parts) {
           const e = extent(part);
-          expect(e[1][0], part.id + ' below the floor').toBeGreaterThanOrEqual(-0.5);
+          expect(e[1][0], part.id + ' below the floor').toBeGreaterThanOrEqual(-0.001);
           e.forEach(([a, b], i) => {
             lo[i] = Math.min(lo[i], a);
             hi[i] = Math.max(hi[i], b);

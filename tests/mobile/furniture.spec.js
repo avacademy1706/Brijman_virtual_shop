@@ -88,3 +88,43 @@ test('furniture shop', async ({ page, browserName }, info) => {
   expect.soft(await page.evaluate(() => window.__csp), 'no CSP violations').toEqual([]);
   expect.soft(errors, 'no console errors').toEqual([]);
 });
+
+// iPhone and iPad (WebKit, Safari's engine): AR Quick Look. Test browsers cannot open Quick Look, so the page is told
+// it is available and the link it opens is caught: it must be an rel="ar" link to a USDZ file made on the device,
+// whose first file is the scene (what Quick Look reads).
+test('furniture AR Quick Look link (iPhone and iPad)', async ({ page, browserName }, info) => {
+  test.skip(browserName !== 'webkit' || !info.project.use.hasTouch, 'iPhone and iPad profiles');
+  await page.addInitScript(() => {
+    const supports = DOMTokenList.prototype.supports;
+    DOMTokenList.prototype.supports = function (t) {
+      return t === 'ar' ? true : supports.call(this, t);
+    };
+    const make = URL.createObjectURL;
+    URL.createObjectURL = (blob) => {
+      window.__usdz = blob;
+      return make.call(URL, blob);
+    };
+    HTMLAnchorElement.prototype.click = function () {
+      window.__arLink = { rel: this.rel, href: this.href, img: !!this.querySelector('img') };
+    };
+  });
+  await page.goto('/furniture/#/p/f02');
+  await expect(page.locator('#ar-btn')).toContainText('View in your room (AR)');
+  await page.click('#ar-btn');
+  await page.waitForFunction(() => window.__arLink, null, { timeout: 30000 });
+  const r = await page.evaluate(async () => {
+    const b = window.__usdz;
+    const bytes = new Uint8Array(await b.arrayBuffer());
+    // a zip whose first entry is model.usda
+    const nameLen = bytes[26] | (bytes[27] << 8);
+    const first = new TextDecoder().decode(bytes.slice(30, 30 + nameLen));
+    return { link: window.__arLink, type: b.type, size: b.size, zip: bytes[0] === 0x50 && bytes[1] === 0x4b, first };
+  });
+  expect(r.link.rel).toBe('ar');
+  expect(r.link.img, 'Quick Look needs an <img> inside the link').toBe(true);
+  expect(r.link.href).toMatch(/^blob:.*#allowsContentScaling=0$/);
+  expect(r.type).toBe('model/vnd.usdz+zip');
+  expect(r.zip).toBe(true);
+  expect(r.first).toBe('model.usda');
+  expect(r.size).toBeGreaterThan(5000);
+});

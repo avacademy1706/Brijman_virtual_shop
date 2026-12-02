@@ -87,6 +87,32 @@ export function setFinish(model, p, finish) {
   }
 }
 
+/**
+ * The assembled piece for AR: one mesh per part at its final place, with plain materials (colour, roughness and
+ * metalness only). Apple's USDZ export writes a material's emissive colour even when its intensity is 0, so the
+ * orange highlight the step animation uses must not reach the AR copy, or the piece would glow in AR Quick Look.
+ * Real size: 1 unit = 1 metre, standing on y = 0, centred on the origin.
+ * @param {{ parts: Map<string, object> }} model
+ * @returns {THREE.Group}
+ */
+export function arClone(model) {
+  const g = new THREE.Group();
+  g.name = 'piece';
+  for (const m of model.parts.values()) {
+    const mat = new THREE.MeshStandardMaterial({
+      color: m.solid.color.clone(),
+      roughness: m.solid.roughness,
+      metalness: m.solid.metalness,
+    });
+    mat.name = m.id;
+    const mesh = new THREE.Mesh(m.mesh.geometry, mat);
+    mesh.name = m.id;
+    mesh.position.copy(m.home);
+    g.add(mesh);
+  }
+  return g;
+}
+
 /** Frees the GPU memory of a model. */
 export function disposeModel(model) {
   model.group.traverse((o) => {

@@ -389,8 +389,8 @@ const desk = {
   people: 2,
   tools: ['Allen key (included)', 'Phillips screwdriver'],
   parts: [
-    box('sideL', 'Left panel leg', [18, 725, 560], [-580, 362, 0]),
-    box('sideR', 'Right panel leg', [18, 725, 560], [580, 362, 0]),
+    box('sideL', 'Left panel leg', [18, 725, 560], [-580, 362.5, 0]),
+    box('sideR', 'Right panel leg', [18, 725, 560], [580, 362.5, 0]),
     box('modesty', 'Modesty panel', [1142, 350, 15], [0, 530, -250]),
     box('top', 'Desk top', [1200, 25, 600], [0, 737, 0]),
     box('tray', 'Cable tray', [600, 60, 110], [0, 680, -180], 'metal'),

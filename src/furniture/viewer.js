@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildModel, setFinish, disposeModel } from './model.js';
+import { buildModel, setFinish, disposeModel, arClone } from './model.js';
 
 const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease = (t) => 1 - Math.pow(1 - t, 3);
@@ -263,21 +263,9 @@ export function createViewer(canvas, opts = {}) {
     get rotating() {
       return S.rotate;
     },
-    /** A clone of the assembled piece (real size, metres) for AR. */
+    /** The assembled piece for AR (real size, metres, plain materials). */
     assembledClone() {
-      const g = S.model.group.clone(true);
-      g.traverse((o) => {
-        if (o.isMesh) {
-          const m = S.model.parts.get(o.parent.name);
-          if (m) o.material = m.solid.clone();
-          if (o.material.emissiveIntensity) o.material.emissiveIntensity = 0;
-        }
-      });
-      for (const c of g.children) {
-        const m = S.model.parts.get(c.name);
-        if (m) c.position.copy(m.home);
-      }
-      return g;
+      return arClone(S.model);
     },
     resize,
     dispose() {

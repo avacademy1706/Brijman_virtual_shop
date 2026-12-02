@@ -105,6 +105,8 @@ const finishOf = (p) => S.finish[p.id] || 'oak';
 /* ---------- AR availability (decides the button's wording) ---------- */
 arSupport().then((s) => {
   S.ar = s;
+  // iPhone and iPad: load the USDZ converter now, so AR Quick Look opens at once when the button is tapped
+  if (s.quickLook) import('three/addons/exporters/USDZExporter.js').catch(() => {});
   const b = document.querySelector('#ar-btn span:last-child');
   if (b) b.textContent = arLabel();
 });
