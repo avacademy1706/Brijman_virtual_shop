@@ -14,7 +14,7 @@ describe('shop list', () => {
     for (const key of ['id', 'path', 'bagKey']) expect(new Set(SHOPS.map((s) => s[key])).size).toBe(SHOPS.length);
   });
   it('lists the eyewear shop and every built shop', () => {
-    expect(SHOPS.map((s) => s.path).sort()).toEqual(['eyewear', ...SHOP_BUILDS.map((s) => s.path)].sort());
+    expect(SHOPS.map((s) => s.path).sort()).toEqual(['eyewear', 'furniture', ...SHOP_BUILDS.map((s) => s.path)].sort());
     expect(shopUrl(SHOPS[0])).toBe('/eyewear/');
   });
   it('gives every shop the text and colours its card needs', () => {

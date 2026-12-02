@@ -43,7 +43,8 @@ test('marketplace', async ({ page, browserName }, info) => {
         .map((e) => (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 24)),
     };
   });
-  expect.soft(m.cards, 'one card per shop').toBe(SHOPS.length);
+  // the walk-in shops below, plus the furniture shop (tested in furniture.spec.js)
+  expect.soft(m.cards, 'one card per shop').toBe(SHOPS.length + 1);
   expect.soft(m.overflow, 'no horizontal scrolling').toBeLessThanOrEqual(0);
   expect.soft(m.artGap, 'hero art clear of the shops heading').toBeGreaterThanOrEqual(8);
   expect.soft(m.small, 'tap targets 44 px or more').toEqual([]);
@@ -53,7 +54,7 @@ test('marketplace', async ({ page, browserName }, info) => {
   await expect(page.locator('.mk-card')).toHaveCount(1);
   await expect(page.locator('.mk-chip[aria-checked="true"]')).toHaveText('Jewellery');
   await page.click('.mk-chip:has-text("All shops")');
-  await expect(page.locator('.mk-card')).toHaveCount(SHOPS.length);
+  await expect(page.locator('.mk-card')).toHaveCount(SHOPS.length + 1);
 
   // Bag counts come from each shop's saved bag.
   await page.evaluate(() => {
@@ -72,7 +73,7 @@ test('marketplace', async ({ page, browserName }, info) => {
   const badges = await page.$$eval('.mk-card', (cs) =>
     cs.map((c) => c.querySelector('.mk-bag-badge')?.textContent || '-'),
   );
-  expect.soft(badges).toEqual(['1 item', '-', '3 items', '-']);
+  expect.soft(badges).toEqual(['1 item', '-', '3 items', '-', '-']);
 
   // Into each shop and back: one Android phone and one desktop (the 3D stores are slow on software graphics).
   if (browserName === 'chromium' && (project === 'Pixel 7' || project === 'Desktop 1366')) {

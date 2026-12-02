@@ -198,3 +198,11 @@ Tested with real tracking: MediaPipe public test photos fed to Chrome as the cam
 ## 2026-12-02: No company branding on the marketplace
 
 - On request, the company name and logo were removed: the marketplace is now the neutral "Virtual Marketplace", with a plain four-square mark in the header and as the tab icon, and no credit in the footer. Its two saved settings were renamed (`market-last-shop`, `market-filter`), so a visitor's "continue" link and filter start fresh once.
+
+## 2026-12-02: Furniture assembly shop
+
+- A fifth shop at `/furniture/`, with its own card and a header icon link ("Assemble") on the marketplace. It is a 3D catalogue, not a walk-in store: ten flat-pack pieces, each with an animated step-by-step assembly guide and "View in your room".
+- Built in this project (a third Vite page) rather than as a separate project, because it shares three.js and the fonts and needs no try-on models.
+- Each piece is described once, part by part in millimetres, and that data drives the 3D model, the "in the box" list, the step animation (the step's parts fly in from the step's direction and glow as they join; earlier parts solid, later ones ghosted, the model turning slowly) and the AR size. A unit test checks that every part belongs to exactly one step and that the parts add up to the stated outer size; it caught four wrong sizes while the catalogue was written.
+- AR: WebXR with floor hit testing where available (Android Chrome with ARCore), Apple AR Quick Look on iPhone and iPad (the model is converted to USDZ on the device with three's exporter, so no model files are stored or uploaded), and the model over the live camera elsewhere, labelled as not to scale. WebXR and Quick Look need a real phone; the test browsers only exercise the camera preview.
+- On short phones the step buttons stick to the bottom of the screen (and of the side panel in landscape), so Next is always in reach.

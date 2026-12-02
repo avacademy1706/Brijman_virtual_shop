@@ -2,13 +2,14 @@
 
 A marketplace of walkable 3D shops. The front page (`/`) lets visitors choose a shop; each shop is a complete store with its own sections, products, camera try-on, bag and demo checkout, and links back to the marketplace.
 
-| Address       | Shop                                     | Camera try-on                                                                          | Source                                  |
-| ------------- | ---------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------- |
-| `/`           | Marketplace (choose a shop)              |                                                                                        | `index.html`, `src/market/`             |
-| `/eyewear/`   | Brijman Eyewear · Virtual Showroom       | Frames at their true size on the face, with a fit guide                                | `eyewear/index.html`, `src/`, `server/` |
-| `/opticals/`  | Brijman Opticals · Virtual Salon         | Frames at their real size; measures face width and pupillary distance, suggests a size | `shops/brijman-opticals-salon/`         |
-| `/clothing/`  | Taana Studio · Virtual Clothing Showroom | The garment simulated as cloth over the body (MediaPipe Pose)                          | `shops/taana-clothing-showroom/`        |
-| `/jewellery/` | Kanak Fine Jewellery · Virtual Boutique  | Earrings and necklaces on the face, rings and bangles on the hand                      | `shops/kanak-jewellery-showroom/`       |
+| Address       | Shop                                     | Camera try-on                                                                          | Source                                   |
+| ------------- | ---------------------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `/`           | Marketplace (choose a shop)              |                                                                                        | `index.html`, `src/market/`              |
+| `/eyewear/`   | Brijman Eyewear · Virtual Showroom       | Frames at their true size on the face, with a fit guide                                | `eyewear/index.html`, `src/`, `server/`  |
+| `/opticals/`  | Brijman Opticals · Virtual Salon         | Frames at their real size; measures face width and pupillary distance, suggests a size | `shops/brijman-opticals-salon/`          |
+| `/clothing/`  | Taana Studio · Virtual Clothing Showroom | The garment simulated as cloth over the body (MediaPipe Pose)                          | `shops/taana-clothing-showroom/`         |
+| `/jewellery/` | Kanak Fine Jewellery · Virtual Boutique  | Earrings and necklaces on the face, rings and bangles on the hand                      | `shops/kanak-jewellery-showroom/`        |
+| `/furniture/` | Assemble · Flat-pack Furniture           | View in your room at real size (AR: WebXR on Android, Quick Look on iPhone)            | `furniture/index.html`, `src/furniture/` |
 
 The marketplace page shows how many items wait in each shop's bag and offers to continue in the last shop visited. The salon, Taana and Kanak are separate Vite projects with their own `package.json`, lockfile, tests and documentation (see their `README.md` and `CLAUDE.md`); `scripts/build-shops.mjs` builds them into the site. Everything deploys as one Vercel project.
 

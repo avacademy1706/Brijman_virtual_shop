@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Assemble · Flat-pack Furniture</title>
+    <meta
+      name="description"
+      content="Ten flat-pack furniture pieces in 3D, with animated step-by-step assembly guides and a view in your own room."
+    />
+    <meta name="theme-color" content="#f4efe7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/furniture-icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the furniture</a>
+    <header class="fu-top">
+      <a class="market-back" href="/"
+        ><svg
+          class="i"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M15 5l-7 7 7 7" /></svg
+        ><span>All shops</span></a
+      >
+      <a class="fu-brand" href="#/" aria-label="Assemble, furniture catalogue">
+        <span class="fu-logo" aria-hidden="true" data-icon="logo"></span>
+        <span class="fu-brand-text"><b>ASSEMBLE</b><span>Flat-pack furniture</span></span>
+      </a>
+      <button class="fu-bag" id="bag-btn" type="button" aria-label="Your bag, empty">
+        <span data-icon="bag" aria-hidden="true"></span><span class="fu-bag-n" id="bag-n" hidden>0</span>
+      </button>
+    </header>
+
+    <main id="main">
+      <section class="fu-cat" id="cat" aria-labelledby="cat-title">
+        <div class="fu-hero">
+          <p class="fu-eyebrow">10 pieces · step-by-step guides · view in your room</p>
+          <h1 id="cat-title">Furniture you can put together tonight.</h1>
+          <p class="fu-lede">
+            Turn every piece in 3D, watch each assembly step come together, and see it at its real size in your room
+            with your phone.
+          </p>
+        </div>
+        <div class="fu-chips" id="chips" role="radiogroup" aria-label="Show furniture by type"></div>
+        <ul class="fu-grid" id="grid"></ul>
+      </section>
+
+      <section class="fu-studio" id="studio" hidden aria-label="Furniture in 3D">
+        <div class="fu-stage">
+          <canvas class="fu-canvas" id="canvas" aria-label="3D view of the furniture. Drag to turn it."></canvas>
+          <div class="fu-stage-tools" id="stage-tools"></div>
+          <p class="fu-stage-hint" id="stage-hint">Drag to turn · pinch to zoom</p>
+        </div>
+        <aside class="fu-panel" id="panel" aria-live="polite"></aside>
+      </section>
+    </main>
+
+    <div class="fu-sheet" id="bag-sheet" role="dialog" aria-modal="true" aria-labelledby="bag-title" hidden></div>
+    <p class="fu-toast" id="toast" role="status" aria-live="polite" hidden></p>
+    <noscript><p class="fu-noscript">The furniture shop needs JavaScript to show the pieces in 3D.</p></noscript>
+    <script type="module" src="/src/furniture/main.js"></script>
+  </body>
+</html>

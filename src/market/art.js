@@ -11,6 +11,8 @@ export const ICONS = {
     '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/><path d="M9 9.8h.01M15 9.8h.01"/>',
   ),
   body: svg('<circle cx="12" cy="5" r="2.2"/><path d="M8 21l1-7-2.5-1.5L8 8h8l1.5 4.5L15 14l1 7"/><path d="M12 8v6"/>'),
+  cube: svg('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'),
+  chair: svg('<path d="M7 3v10M17 3v10M7 6h10M7 9.5h10"/><path d="M5 13h14v3H5z"/><path d="M6.5 16v5M17.5 16v5"/>'),
   hand: svg(
     '<path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 10.5V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6 7-2.6 0-4-1.3-5.4-3.4L3.6 13a1.5 1.5 0 0 1 2.5-1.6L8 14"/>',
   ),
@@ -74,6 +76,23 @@ export const ART = {
       '<path d="M134 120c10 30 8 50 2 66M186 120c-8 26-6 48 0 66" fill="none" stroke="var(--k)" stroke-width="2.5" opacity=".25"/>',
   ),
   // A necklace with a drop pendant, and a solitaire.
+  // A flat-pack chair coming together: a seat, a back and legs flying in.
+  furniture: art(
+    '<rect width="320" height="200" fill="var(--b)"/>' +
+      '<circle cx="250" cy="40" r="72" fill="var(--a)" opacity=".1"/>' +
+      '<path d="M0 172h320v28H0z" fill="var(--a)" opacity=".12"/>' +
+      '<g fill="var(--a)">' +
+      '<rect x="128" y="40" width="10" height="132" rx="3"/><rect x="182" y="40" width="10" height="132" rx="3"/>' +
+      '<rect x="128" y="52" width="64" height="12" rx="3" opacity=".85"/><rect x="128" y="76" width="64" height="9" rx="3" opacity=".85"/>' +
+      '<rect x="118" y="112" width="84" height="12" rx="3"/>' +
+      '<rect x="122" y="124" width="9" height="48" rx="3"/><rect x="189" y="124" width="9" height="48" rx="3"/>' +
+      '</g>' +
+      '<g fill="none" stroke="var(--k)" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round" opacity=".55">' +
+      '<path d="M86 118h22M84 98l26 10M232 118h-22M236 98l-26 10"/></g>' +
+      '<g fill="var(--k)" opacity=".75"><rect x="56" y="112" width="26" height="12" rx="3" transform="rotate(-8 69 118)"/>' +
+      '<rect x="238" y="112" width="26" height="12" rx="3" transform="rotate(8 251 118)"/></g>' +
+      '<g fill="none" stroke="var(--k)" stroke-width="3" stroke-linecap="round"><path d="M252 150l14 14M262 150l4 4"/></g>',
+  ),
   jewellery: art(
     '<rect width="320" height="200" fill="var(--b)"/>' +
       '<circle cx="250" cy="150" r="90" fill="var(--a)" opacity=".1"/>' +

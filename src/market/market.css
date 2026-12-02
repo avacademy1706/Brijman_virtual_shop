@@ -171,6 +171,35 @@ a {
     background: var(--surface-2);
   }
 }
+/* the furniture shop's own icon link in the header */
+.mk-nav-furniture {
+  gap: 6px;
+  background: color-mix(in srgb, #b4541c 14%, var(--surface));
+}
+.mk-nav-furniture svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+/* narrow phones: the shops are right below, and the furniture link keeps only its icon */
+@media (max-width: 420px) {
+  .mk-nav a[href='#shops'] {
+    display: none;
+  }
+  .mk-nav-furniture {
+    width: 44px;
+    padding: 0 !important;
+    justify-content: center;
+  }
+  .mk-nav-furniture span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
 @media (max-width: 420px) {
   .mk-nav a[href='#how'] {
     display: none;

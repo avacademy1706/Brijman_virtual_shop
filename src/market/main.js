@@ -98,7 +98,7 @@ function card(shop) {
         'p',
         { class: 'mk-tryon' },
         icon(shop.tryOnIcon),
-        el('span', null, el('b', null, 'Camera try-on: '), shop.tryOn),
+        el('span', null, el('b', null, (shop.tryOnLabel || 'Camera try-on') + ': '), shop.tryOn),
       ),
       n
         ? el(

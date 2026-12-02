@@ -36,7 +36,7 @@ await check('The site allows the camera for itself only (try-on)', async () => {
 });
 await check('GET / is the marketplace and links to every shop', async () => {
   const html = await (await get('/')).text();
-  const missing = ['/eyewear/', '/opticals/', '/clothing/', '/jewellery/'].filter(
+  const missing = ['/eyewear/', '/opticals/', '/clothing/', '/jewellery/', '/furniture/'].filter(
     (p) => !html.includes('href="' + p + '"'),
   );
   return missing.length ? 'no link to ' + missing.join(', ') : true;
@@ -46,6 +46,7 @@ for (const [path, marker] of [
   ['/clothing/', 'Taana Studio'],
   ['/jewellery/', 'Kanak'],
   ['/opticals/', 'Walk through Brijman Opticals'],
+  ['/furniture/', 'ASSEMBLE'],
 ]) {
   await check('GET ' + path + ' is the shop, with a CSP and a link back to the marketplace', async () => {
     const r = await get(path);

@@ -5,7 +5,8 @@ import { apiPlugin } from './server/vite-api-plugin.js';
 import { bundleReport } from './server/bundle-report-plugin.js';
 import { SHOP_BUILDS } from './shared/marketplace.js';
 
-// The site is the marketplace (index.html) with the eyewear shop at /eyewear/ (eyewear/index.html). The other shops
+// The site is the marketplace (index.html) with the eyewear shop at /eyewear/ (eyewear/index.html) and the furniture
+// shop at /furniture/ (furniture/index.html). The other shops
 // are built from shops/<folder>/ into public/<path>/ by scripts/build-shops.mjs and served from there.
 //
 // `npm run preview` serves the production build with the same security headers as Vercel, so a Content-Security-Policy
@@ -38,7 +39,7 @@ function shopsPlugin() {
     const [path, query = ''] = req.url.split('?');
     const q = query ? '?' + query : '';
     const m = path.match(/^\/([a-z]+)$/);
-    if (m && (m[1] === 'eyewear' || SHOP_RE.test(path))) {
+    if (m && (m[1] === 'eyewear' || m[1] === 'furniture' || SHOP_RE.test(path))) {
       res.statusCode = 308;
       res.setHeader('Location', path + '/' + q);
       return res.end();
@@ -73,6 +74,7 @@ export default defineConfig({
       input: {
         market: 'index.html',
         eyewear: 'eyewear/index.html',
+        furniture: 'furniture/index.html',
       },
     },
   },

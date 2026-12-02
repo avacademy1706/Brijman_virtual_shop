@@ -70,6 +70,21 @@ export const SHOPS = Object.freeze([
     bagKey: 'kanak-bag-v1',
     theme: { a: '#8a6526', b: '#f2e3bd', ink: '#1d1813' },
   }),
+  Object.freeze({
+    id: 'furniture',
+    path: 'furniture',
+    name: 'Assemble Furniture',
+    category: 'Furniture',
+    tagline: 'Flat-pack furniture with animated assembly guides',
+    blurb:
+      'Ten pieces in 3D, from a side table to a single bed. Every assembly step comes together on screen, part by part, while the piece turns.',
+    tryOn: 'See it in your room at its real size (AR)',
+    tryOnLabel: 'View in your room',
+    tryOnIcon: 'cube',
+    stats: ['10 pieces', 'Step-by-step 3D'],
+    bagKey: 'furniture-bag-v1',
+    theme: { a: '#b4541c', b: '#f1e4d2', ink: '#1d1914' },
+  }),
 ]);
 
 /** URL of a shop's front door. */

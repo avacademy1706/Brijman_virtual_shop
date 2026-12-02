@@ -168,6 +168,11 @@
       "source": "/opticals",
       "destination": "/opticals/",
       "permanent": true
+    },
+    {
+      "source": "/furniture",
+      "destination": "/furniture/",
+      "permanent": true
     }
   ]
 }
