@@ -1,10 +1,10 @@
-# Plexus · Virtual Marketplace
+# Virtual Marketplace
 
 A marketplace of walkable 3D shops. The front page (`/`) lets visitors choose a shop; each shop is a complete store with its own sections, products, camera try-on, bag and demo checkout, and links back to the marketplace.
 
 | Address       | Shop                                     | Camera try-on                                                                          | Source                                  |
 | ------------- | ---------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------- |
-| `/`           | Plexus marketplace (choose a shop)       |                                                                                        | `index.html`, `src/market/`             |
+| `/`           | Marketplace (choose a shop)              |                                                                                        | `index.html`, `src/market/`             |
 | `/eyewear/`   | Brijman Eyewear · Virtual Showroom       | Frames at their true size on the face, with a fit guide                                | `eyewear/index.html`, `src/`, `server/` |
 | `/opticals/`  | Brijman Opticals · Virtual Salon         | Frames at their real size; measures face width and pupillary distance, suggests a size | `shops/brijman-opticals-salon/`         |
 | `/clothing/`  | Taana Studio · Virtual Clothing Showroom | The garment simulated as cloth over the body (MediaPipe Pose)                          | `shops/taana-clothing-showroom/`        |
@@ -20,7 +20,7 @@ It is built with [Vite](https://vite.dev), [three.js](https://threejs.org) and a
 
 **Everything is in this folder:** the source code, the API, the store data (`data/*.json`), the fonts (`src/assets/fonts`), the favicon, and every 3D model and texture from the showroom as `.glb` and `.png` files in [`assets-3d/`](assets-3d/README.md).
 
-> **Sample data.** "Plexus", "Brijman Eyewear", "Brijman Opticals", "Taana Studio", "Kanak", the products, prices and stock levels are placeholders. Checkout and eye-test booking are demos: the server checks them and returns a reference, but nothing is charged, booked or stored.
+> **Sample data.** "Brijman Eyewear", "Brijman Opticals", "Taana Studio", "Kanak", the products, prices and stock levels are placeholders. Checkout and eye-test booking are demos: the server checks them and returns a reference, but nothing is charged, booked or stored.
 
 **Step-by-step guide from this folder to a live URL: [docs/setup-and-deploy.md](docs/setup-and-deploy.md).**
 

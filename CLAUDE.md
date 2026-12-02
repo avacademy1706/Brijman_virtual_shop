@@ -1,4 +1,4 @@
-# Plexus Virtual Marketplace (with the Brijman eyewear shop)
+# Virtual Marketplace (with the Brijman eyewear shop)
 
 ## Marketplace
 
@@ -7,12 +7,12 @@
 - `/opticals/` (Brijman Opticals salon), `/clothing/` (Taana) and `/jewellery/` (Kanak) are separate Vite projects in `shops/<folder>/`, each with its own `package.json`, lockfile, tests, `CLAUDE.md` and `NY` namespace. Read that `CLAUDE.md` before changing a shop. `scripts/build-shops.mjs` (run by `predev` and `prebuild`) installs each with `npm ci` and builds it with `--base=/<path>/` into `public/<path>/` (gitignored), so the main dev server and build serve it. It skips an unchanged shop; on Vercel or with `--force` it always builds. Run a shop's own tests inside its folder (`cd shops/<folder> && npm test`).
 - Never add npm workspaces: each shop must keep installing from its own lockfile.
 - `vercel.json`: the site rule `/((?!clothing|jewellery|opticals).*)` and the shop rule `/(clothing|jewellery|opticals)/(.*)` (the shops' own CSP, which adds `media-src blob: mediastream:` and `worker-src 'self' blob:`), so every path gets exactly one policy; redirects add the trailing slash. `vite.config.js` sends the same headers in preview. `tests/unit/marketplace.test.js` checks them.
-- Every shop links back to `/` (`.market-back` in the welcome card, `.market-link` in the store details). Bags stay per shop (`bm-bag-v2`, `brijman-bag-v1` for the salon, `taana-bag-v1`, `kanak-bag-v1`); the marketplace only reads them to show counts. The marketplace stores only `plexus-last-shop` and `plexus-filter`.
+- Every shop links back to `/` (`.market-back` in the welcome card, `.market-link` in the store details). Bags stay per shop (`bm-bag-v2`, `brijman-bag-v1` for the salon, `taana-bag-v1`, `kanak-bag-v1`); the marketplace only reads them to show counts. The marketplace stores only `market-last-shop` and `market-filter`.
 - Adding a shop: copy its Vite project into `shops/` (it must read `import.meta.env.BASE_URL` for its own files), add it to `shared/marketplace.js`, add its path to both `vercel.json` rules and the redirects, add the back links, and run the marketplace tests.
 
 ## Brijman eyewear shop
 
-Walkable 3D eyewear showroom for the web, built by Plexus Digitals. "Brijman Eyewear" and the whole catalogue are sample data. Vite + three.js site with a Hono API (one Vercel Function), deployed on Vercel. Plain JavaScript (ES modules), no UI framework, no TypeScript.
+Walkable 3D eyewear showroom for the web. "Brijman Eyewear" and the whole catalogue are sample data. Vite + three.js site with a Hono API (one Vercel Function), deployed on Vercel. Plain JavaScript (ES modules), no UI framework, no TypeScript.
 
 ## Commands
 

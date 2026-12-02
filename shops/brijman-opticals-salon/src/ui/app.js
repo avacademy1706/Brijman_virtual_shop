@@ -1794,7 +1794,7 @@ VIEWS.lensguide = function () {
 VIEWS.info = function () {
   const st = NY.STORE;
   const body = h('div', { class: 'stack' });
-  // This shop is one of several in the Plexus marketplace.
+  // This shop is one of several in the marketplace.
   body.append(
     h('a', { class: 'btn market-link', href: '/' }, ic('back'), h('span', null, 'All shops in the marketplace')),
   );

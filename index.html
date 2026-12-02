@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Plexus · Virtual Marketplace</title>
+    <title>Virtual Marketplace</title>
     <meta
       name="description"
       content="Walk into 3D shops for eyewear, clothing and fine jewellery. Try products on with your camera and keep a bag in every shop."
@@ -11,19 +11,24 @@
     <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1112" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Plexus · Virtual Marketplace" />
+    <meta property="og:title" content="Virtual Marketplace" />
     <meta
       property="og:description"
       content="Four walkable 3D shops with camera try-ons: Brijman Eyewear, Brijman Opticals Salon, Taana Studio and Kanak Fine Jewellery."
     />
-    <link rel="icon" href="/plexus-digitals-icon.png" type="image/png" />
+    <link rel="icon" href="/marketplace-icon.svg" type="image/svg+xml" />
   </head>
   <body>
     <a class="skip" href="#shops">Skip to the shops</a>
     <header class="mk-top">
-      <a class="mk-brand" href="/" aria-label="Plexus marketplace home">
-        <img class="mk-mark" src="/plexus-digitals-mark.png" alt="" width="66" height="39" />
-        <span class="mk-brand-text"><b>PLEXUS</b><span>Virtual marketplace</span></span>
+      <a class="mk-brand" href="/" aria-label="Virtual Marketplace home">
+        <svg class="mk-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="3" y="3" width="15" height="15" rx="4" fill="var(--c-eyewear)" />
+          <rect x="22" y="3" width="15" height="15" rx="7.5" fill="var(--c-clothing)" />
+          <rect x="3" y="22" width="15" height="15" rx="7.5" fill="var(--c-jewellery)" />
+          <rect x="22" y="22" width="15" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="2.4" />
+        </svg>
+        <span class="mk-brand-text"><b>MARKETPLACE</b><span>Walk-in 3D shops</span></span>
       </a>
       <nav class="mk-nav" aria-label="Sections">
         <a href="#shops">Shops</a>
@@ -103,10 +108,6 @@
     </main>
 
     <footer class="mk-foot">
-      <p class="mk-foot-logo">
-        <img src="/plexus-digitals-logo.png" alt="Plexus Digitals" width="116" height="118" loading="lazy" />
-        <span>A virtual marketplace by Plexus Digitals</span>
-      </p>
       <p>Sample shops for demonstration: products, prices and stock are placeholders, and checkout takes no payment.</p>
       <p>The camera try-on needs a secure (https) connection on phones and laptops.</p>
     </footer>

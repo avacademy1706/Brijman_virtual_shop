@@ -42,7 +42,7 @@ Every push then deploys automatically: pushes to `main` go to production, other 
 
 3. **Import into Vercel.** In Vercel choose **Add New → Project**, pick the repository and click **Import**. Vercel detects Vite and reads `vercel.json`. Leave every setting as it is and click **Deploy**.
 
-   If this folder is one of the three projects in the `plexus-virtual-showrooms` master repository, set **Root Directory** to this project's folder before clicking **Deploy** (see `DEPLOY-VERCEL.md` in the master folder).
+   If this folder is one of the three projects in a shared master repository, set **Root Directory** to this project's folder before clicking **Deploy** (see `DEPLOY-VERCEL.md` in the master folder).
 
 4. **Wait for the build** (about 1 to 2 minutes). The log shows `[setup-tryon] …` (runtime copied, models downloaded; on Vercel the build stops with a clear message if a model cannot be downloaded, so a deployment never goes live without a working try-on) and Vite's output. Open the URL Vercel gives you.
 

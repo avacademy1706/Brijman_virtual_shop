@@ -1,8 +1,8 @@
 {
-  "name": "plexus-marketplace",
+  "name": "virtual-marketplace",
   "private": true,
   "version": "1.0.0",
-  "description": "Plexus virtual marketplace: walkable 3D shops (Brijman Eyewear, Taana Studio clothing, Kanak Fine Jewellery) with camera try-ons. Vite, three.js, MediaPipe and a Hono API on Vercel.",
+  "description": "Virtual marketplace: walkable 3D shops (Brijman Eyewear, Taana Studio clothing, Kanak Fine Jewellery) with camera try-ons. Vite, three.js, MediaPipe and a Hono API on Vercel.",
   "type": "module",
   "scripts": {
     "predev": "node scripts/copy-mediapipe.mjs && node scripts/build-shops.mjs",

@@ -1,4 +1,4 @@
-// The shops in the Plexus marketplace. Read by the marketplace page (src/market), the shop build
+// The shops in the marketplace. Read by the marketplace page (src/market), the shop build
 // (scripts/build-shops.mjs), the dev server (vite.config.js) and the tests.
 //
 // To add a shop: copy its Vite project into shops/<folder>/ (it must read import.meta.env.BASE_URL for its own files),

@@ -6,13 +6,13 @@ import './market.css';
 import { SHOPS, shopUrl, bagCount } from '../../shared/marketplace.js';
 import { ICONS, ART } from './art.js';
 
-const LAST_KEY = 'plexus-last-shop'; // id of the last shop opened from here; nothing personal
-const FILTER_KEY = 'plexus-filter';
+const LAST_KEY = 'market-last-shop'; // id of the last shop opened from here; nothing personal
+const FILTER_KEY = 'market-filter';
 
 const $ = (s) => document.querySelector(s);
 const storage = (() => {
   try {
-    const k = '__plexus';
+    const k = '__market';
     localStorage.setItem(k, '1');
     localStorage.removeItem(k);
     return localStorage;

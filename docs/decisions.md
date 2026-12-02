@@ -169,9 +169,9 @@ On a lost graphics context the store pauses and shows "Restoring the 3D view…"
 - In phone landscape the section card sits below the floor plan button and steps aside while the side panel is open.
 - The try-on up and down buttons moved the frame 1 mm per tap, at most 3 mm: on a phone that is often under two screen pixels a tap, so they seemed not to work. They now move 2 mm per tap, up to 10 mm, show the offset (for example "+4 mm") and grey out at the end. Sizes S, M and L stay true to their millimetre measurements.
 
-## 2026-11-03: Plexus marketplace with three shops
+## 2026-11-03: A marketplace with three shops
 
-- The site is now a marketplace: `/` lets the visitor choose a shop, the Brijman eyewear shop moved to `/eyewear/`, and two shops from the Plexus package were added: Taana Studio (clothing) at `/clothing/` and Kanak Fine Jewellery at `/jewellery/`. The Plexus package's `brijman-opticals-salon` was left out, because it is a second version of the eyewear shop this repository already runs.
+- The site is now a marketplace: `/` lets the visitor choose a shop, the Brijman eyewear shop moved to `/eyewear/`, and two shops from the showrooms package were added: Taana Studio (clothing) at `/clothing/` and Kanak Fine Jewellery at `/jewellery/`. The package's `brijman-opticals-salon` was left out (added later on request), because it is a second version of the eyewear shop this repository already runs.
 - Taana and Kanak stay separate Vite projects in `shops/`, with their own lockfiles and tests, instead of being merged into this code base: they share the same template but differ throughout (cloth simulation, jewellery pricing, pose and hand tracking), and keeping them whole keeps their tests and updates usable. They already read `import.meta.env.BASE_URL`, so `scripts/build-shops.mjs` builds them with `--base=/<path>/` into `public/<path>/` (gitignored), and one Vercel project serves everything. No npm workspaces, so each shop installs from its own lockfile.
 - One CSP per path: the shops keep their own policy (it adds `media-src blob: mediastream:` and `worker-src 'self' blob:` for their try-ons); the marketplace and eyewear keep this repository's policy. The site rule excludes the shop paths so the two never overlap.
 - Bags stay per shop (each shop prices and checks out its own products); the marketplace reads them only to show how many items wait in each. It stores only the last shop opened and the chosen filter, nothing personal.
@@ -180,7 +180,7 @@ On a lost graphics context the store pauses and shows "Restoring the 3D view…"
 
 ## 2026-11-03: The Brijman Opticals salon joins the marketplace
 
-- On request, the Plexus package's `brijman-opticals-salon` is now a fourth shop at `/opticals/` ("Brijman Opticals Salon", category Eyewear, next to Brijman Eyewear). It is built and served like Taana and Kanak; its bag (`brijman-bag-v1`) and settings (`brijman-settings`) do not clash with the eyewear shop's (`bm-bag-v2`, `bm-settings`).
+- On request, the showrooms package's `brijman-opticals-salon` is now a fourth shop at `/opticals/` ("Brijman Opticals Salon", category Eyewear, next to Brijman Eyewear). It is built and served like Taana and Kanak; its bag (`brijman-bag-v1`) and settings (`brijman-settings`) do not clash with the eyewear shop's (`bm-bag-v2`, `bm-settings`).
 - The salon's welcome card already fills a 320 × 568 phone, so on phones the "All shops" link takes the place of its eyebrow line at the same height instead of adding a row.
 - The marketplace grid now fits four cards in a row on desktops.
 
@@ -194,3 +194,7 @@ Tested with real tracking: MediaPipe public test photos fed to Chrome as the cam
 - **Taana:** the options panel now folds to the garment's name and buttons once the shopper is in view on phones (upright or sideways), like the salon and Kanak, so the body is not hidden. With folded arms or hands held in front of the body, the sleeves cannot follow and the hands cut into the garment, so the try-on asks the shopper to let their arms hang (timed, so it neither flickers nor shows for a passing gesture).
 - **Walkthrough camera (all four shops):** tall phones held upright (aspect under 0.6) get an 82° vertical view instead of 70°, about 48° across instead of 38°: a section's display now fits on screen (the salon's men's gallery showed a blank wall between two cut-off niches). Focus distances use the same value, so tapping a display still frames it in the open band.
 - Not verified here: Taana's size suggestion from an ordinary standing pose (the only full-body test photo is a yoga lunge with the arms out), and a real camera on a real phone.
+
+## 2026-12-02: No company branding on the marketplace
+
+- On request, the company name and logo were removed: the marketplace is now the neutral "Virtual Marketplace", with a plain four-square mark in the header and as the tab icon, and no credit in the footer. Its two saved settings were renamed (`market-last-shop`, `market-filter`), so a visitor's "continue" link and filter start fresh once.

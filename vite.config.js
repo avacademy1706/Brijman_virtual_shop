@@ -50,7 +50,7 @@ function shopsPlugin() {
     next();
   };
   return {
-    name: 'plexus-shops',
+    name: 'marketplace-shops',
     configureServer(server) {
       server.middlewares.use(route(false));
     },

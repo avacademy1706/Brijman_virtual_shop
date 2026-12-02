@@ -1,4 +1,4 @@
-/* Plexus marketplace front page. Light and dark follow the device; every tap target is 44 px or more. */
+/* Marketplace front page. Light and dark follow the device; every tap target is 44 px or more. */
 :root {
   --bg: #f3f1ec;
   --surface: #ffffff;
@@ -134,10 +134,9 @@ a {
   min-height: 44px;
   text-decoration: none;
 }
-/* the Plexus Digitals network symbol */
 .mk-mark {
-  width: auto;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   flex: none;
 }
 .mk-brand-text {
@@ -653,23 +652,6 @@ main {
   text-align: center;
   display: grid;
   gap: 4px;
-}
-
-.mk-foot-logo {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-  color: var(--ink);
-  font-weight: 600;
-}
-/* the logo's dark lettering needs a light tile in dark mode */
-.mk-foot-logo img {
-  width: 116px;
-  height: auto;
-  padding: 10px;
-  border-radius: 18px;
-  background: #ffffff;
 }
 
 /* ---------- Smaller screens ---------- */

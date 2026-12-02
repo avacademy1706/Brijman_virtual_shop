@@ -2421,7 +2421,7 @@ fieldset.section > legend {
   }
 }
 
-/* Link back to the Plexus marketplace, at the top of the welcome card */
+/* Link back to the marketplace, at the top of the welcome card */
 .market-back {
   display: inline-flex;
   align-items: center;

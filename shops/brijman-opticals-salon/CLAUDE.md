@@ -1,10 +1,10 @@
 # CLAUDE.md · Brijman Opticals virtual eyewear salon
 
-> **In the Plexus marketplace repository** this shop is served at `/opticals/`. The repository root builds it with `../../scripts/build-shops.mjs` (`npm run build -- --base=/opticals/` into `../../public/opticals/`), and the root `vercel.json` sets its headers; this folder's own `vercel.json` is used only if the shop is deployed on its own. Keep reading every file under `import.meta.env.BASE_URL`, and keep the `.market-back` and `.market-link` links to the marketplace (`/`).
+> **In the marketplace repository** this shop is served at `/opticals/`. The repository root builds it with `../../scripts/build-shops.mjs` (`npm run build -- --base=/opticals/` into `../../public/opticals/`), and the root `vercel.json` sets its headers; this folder's own `vercel.json` is used only if the shop is deployed on its own. Keep reading every file under `import.meta.env.BASE_URL`, and keep the `.market-back` and `.market-link` links to the marketplace (`/`).
 
 Static Vite site: a walkable three.js eyewear salon (marble islands, arched niches, Atelier wall, lounge), procedural frames at their real millimetre size, a lens configurator with S/M/L frame sizes, and a camera try-on with face measurement (MediaPipe Face Landmarker, on-device). Plain JavaScript ES modules, no framework, no TypeScript, no backend. Deployed on Vercel. README.md is the client-facing guide; this file is for working on the code.
 
-> This project is one of three in the `plexus-virtual-showrooms` master folder. The master `CLAUDE.md` one level up lists the others and the shared rules; work inside this folder for anything specific to this project.
+> This project is one of three in the original showrooms master folder. The master `CLAUDE.md` one level up lists the others and the shared rules; work inside this folder for anything specific to this project.
 
 ## Security rules (highest priority)
 
